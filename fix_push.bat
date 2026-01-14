@@ -1,0 +1,13 @@
+@echo off
+echo Resetting last commit to remove secrets from history...
+git reset --soft HEAD~1
+
+echo Adding sanitized files...
+git add .
+
+echo Committing clean version...
+git commit -m "Secure: Remove hardcoded API keys"
+
+echo Pushing to GitHub...
+git push -u origin main
+pause
