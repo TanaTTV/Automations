@@ -1,0 +1,586 @@
+:root {
+    --accent: #3b82f6;
+    /* Modern Blue */
+    --accent-hover: #2563eb;
+    --card-bg: #f8fafc;
+    --card-text: #0f172a;
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-bg: rgba(20, 20, 20, 0.7);
+    --surface-dark: #18181b;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #09090b;
+    /* Zinc 950 */
+    background-image: radial-gradient(circle at 50% 0%, #1f1f25 0%, #09090b 70%);
+    color: #e4e4e7;
+    /* Zinc 200 */
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* --- Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:wght@100..900&family=Bebas+Neue&family=Cinzel:wght@400..900&family=Cormorant+Garamond:wght@300..700&family=DM+Sans:wght@100..1000&family=Darker+Grotesque:wght@300..900&family=Dosis:wght@200..800&family=Exo+2:wght@100..900&family=Fira+Code:wght@300..700&family=IBM+Plex+Mono:wght@100..700&family=Josefin+Sans:wght@100..700&family=Kanit:wght@100..900&family=Lato:wght@100..900&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@200..800&family=Montserrat:wght@100..900&family=Nunito:wght@200..1000&family=Open+Sans:wght@300..800&family=Outfit:wght@100..900&family=Playfair+Display:wght@400..900&family=Poppins:wght@100..900&family=Quicksand:wght@300..700&family=Raleway:wght@100..900&family=Roboto:wght@100..900&family=Space+Grotesk:wght@300..700&family=Syne:wght@400..800&family=Urbanist:wght@100..900&family=Work+Sans:wght@100..900&display=swap');
+
+/* --- Image Studio Animations --- */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+    }
+}
+
+
+.font-inter {
+    font-family: 'Inter', sans-serif;
+}
+
+.font-roboto {
+    font-family: 'Roboto', sans-serif;
+}
+
+.font-opensans {
+    font-family: 'Open Sans', sans-serif;
+}
+
+.font-lato {
+    font-family: 'Lato', sans-serif;
+}
+
+.font-montserrat {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.font-poppins {
+    font-family: 'Poppins', sans-serif;
+}
+
+.font-raleway {
+    font-family: 'Raleway', sans-serif;
+}
+
+.font-dmsans {
+    font-family: 'DM Sans', sans-serif;
+}
+
+.font-nunito {
+    font-family: 'Nunito', sans-serif;
+}
+
+.font-work-sans {
+    font-family: 'Work Sans', sans-serif;
+}
+
+.font-manrope {
+    font-family: 'Manrope', sans-serif;
+}
+
+.font-outfit {
+    font-family: 'Outfit', sans-serif;
+}
+
+.font-urbanist {
+    font-family: 'Urbanist', sans-serif;
+}
+
+.font-albert-sans {
+    font-family: 'Albert Sans', sans-serif;
+}
+
+.font-josefin-sans {
+    font-family: 'Josefin Sans', sans-serif;
+}
+
+.font-quicksand {
+    font-family: 'Quicksand', sans-serif;
+}
+
+.font-dosis {
+    font-family: 'Dosis', sans-serif;
+}
+
+.font-kanit {
+    font-family: 'Kanit', sans-serif;
+}
+
+.font-exo2 {
+    font-family: 'Exo 2', sans-serif;
+}
+
+.font-syne {
+    font-family: 'Syne', sans-serif;
+}
+
+.font-space-grotesk {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-darker-grotesque {
+    font-family: 'Darker Grotesque', sans-serif;
+}
+
+.font-playfair {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-libre-baskerville {
+    font-family: 'Libre Baskerville', serif;
+}
+
+.font-cormorant {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.font-cinzel {
+    font-family: 'Cinzel', serif;
+}
+
+.font-bebas {
+    font-family: 'Bebas Neue', sans-serif;
+}
+
+.font-oswald {
+    font-family: 'Oswald', sans-serif;
+}
+
+.font-mono {
+    font-family: 'Roboto Mono', monospace;
+}
+
+.font-fira-code {
+    font-family: 'Fira Code', monospace;
+}
+
+.font-ibm-mono {
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+/* --- Builder Block Styles --- */
+.builder-block {
+    position: relative;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+}
+
+body:not(.is-exporting) .builder-block:hover {
+    border-color: rgba(59, 130, 246, 0.3);
+    background-color: rgba(59, 130, 246, 0.05);
+}
+
+body:not(.is-exporting) .builder-block.is-selected {
+    border-color: var(--accent);
+    background-color: rgba(59, 130, 246, 0.08);
+    z-index: 10;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+/* Drag Handle */
+.drag-handle {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 24px;
+    height: 24px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 50;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.drag-handle:hover {
+    transform: scale(1.1);
+}
+
+body:not(.is-exporting) .builder-block:hover .drag-handle,
+body:not(.is-exporting) .builder-block.is-selected .drag-handle {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* --- UI Components --- */
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: 1px solid transparent;
+    height: 32px;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 6px 8px -1px rgba(59, 130, 246, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: #a1a1aa;
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 0.375rem;
+    color: #a1a1aa;
+    background: transparent;
+    transition: all 0.2s;
+}
+
+.btn-icon:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Glass Panels */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+}
+
+/* Sidebar Styles */
+#pro-sidebar {
+    background: #121214;
+    border-left: 1px solid var(--glass-border);
+    position: fixed;
+    right: 0;
+    top: 64px;
+    /* Below top bar */
+    bottom: 0;
+    width: 280px;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-header {
+    padding: 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #71717a;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-section {
+    padding: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.sidebar-label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    color: #52525b;
+    margin-bottom: 0.75rem;
+}
+
+/* Inputs */
+.input-dark {
+    background: #18181b;
+    border: 1px solid #27272a;
+    color: white;
+    border-radius: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    transition: border-color 0.2s;
+}
+
+.input-dark:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* Custom Color Picker */
+.color-picker-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.color-swatch-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #27272a;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.color-swatch-btn:hover {
+    transform: scale(1.1);
+    border-color: white;
+}
+
+.color-swatch-btn input {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Top Bar Specifics */
+.nav-link {
+    font-size: 0.75rem;
+    color: #a1a1aa;
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- Text Editing --- */
+[contenteditable="true"] {
+    outline: none;
+}
+
+body:not(.is-exporting) [contenteditable="true"]:hover {
+    background: rgba(59, 130, 246, 0.1);
+    border-radius: 2px;
+    cursor: text;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+[contenteditable="true"]:focus {
+    background-color: rgba(59, 130, 246, 0.05);
+    box-shadow: none;
+}
+
+/* --- Canvas --- */
+#card-container {
+    width: 900px;
+    max-width: 100%;
+    min-width: 320px;
+    margin: 40px auto;
+    position: relative;
+    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+}
+
+#product-card {
+    background-color: var(--card-bg);
+    color: var(--card-text);
+    transition: all 0.3s ease;
+}
+
+/* --- Export Clean-up --- */
+.is-exporting .no-export,
+.is-exporting .drag-handle,
+.is-exporting #block-toolbar,
+.is-exporting .resize-handle {
+    display: none !important;
+}
+
+.is-exporting .builder-block {
+    border: none !important;
+    background-color: transparent !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #444;
+}
+
+/* Resizers */
+.resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 16px;
+    height: 16px;
+    cursor: col-resize;
+    background: linear-gradient(135deg, transparent 50%, var(--accent) 50%);
+    z-index: 60;
+    opacity: 0.5;
+}
+
+.resize-handle:hover {
+    opacity: 1;
+}
+
+.image-resize-handle {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+    cursor: nwse-resize;
+    background: var(--accent);
+    border-radius: 4px;
+    z-index: 70;
+    opacity: 0;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+body:not(.is-exporting) .builder-block:hover .image-resize-handle,
+body:not(.is-exporting) .builder-block.is-selected .image-resize-handle {
+    opacity: 0.7;
+}
+
+.image-resize-handle:hover {
+    opacity: 1 !important;
+    transform: scale(1.1);
+}
+
+/* Theme Input */
+.theme-input {
+    -webkit-appearance: none;
+    border: none;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    background: transparent;
+    padding: 0;
+}
+
+.theme-input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.theme-input::-webkit-color-swatch {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+/* Bottom Toolbar */
+.bottom-dock {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #18181b;
+    border: 1px solid var(--glass-border);
+    padding: 0.5rem;
+    border-radius: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+}
+
+/* Custom Navigation Components */
+.nav-item-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    min-width: 70px;
+}
+
+.nav-item-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.color-picker-wrapper {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.color-picker-wrapper:hover {
+    transform: scale(1.1);
+}
+
+.color-picker-wrapper input[type="color"] {
+    position: absolute;
+    inset: -10px;
+    width: 200%;
+    height: 200%;
+    opacity: 0;
+    cursor: pointer;
+}

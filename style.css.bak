@@ -1,0 +1,297 @@
+:root {
+    --accent: #0ea5e9;
+    /* Sky Blue */
+    --card-bg: #f8fafc;
+    /* Light Slate */
+    --card-text: #0f172a;
+    /* Dark Slate */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #111;
+    color: #e5e5e5;
+}
+
+/* --- Fonts --- */
+.font-inter {
+    font-family: 'Inter', sans-serif;
+}
+
+.font-oswald {
+    font-family: 'Oswald', sans-serif;
+}
+
+.font-playfair {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-mono {
+    font-family: 'Roboto Mono', monospace;
+}
+
+/* --- Builder Block Styles --- */
+.builder-block {
+    position: relative;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+body:not(.is-exporting) .builder-block:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+body:not(.is-exporting) .builder-block.is-selected {
+    border-color: #3b82f6;
+    background-color: rgba(59, 130, 246, 0.05);
+    z-index: 10;
+}
+
+/* Drag Handle */
+.drag-handle {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 24px;
+    height: 24px;
+    background: rgba(30, 30, 30, 0.8);
+    color: #aaa;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 50;
+}
+
+.drag-handle:hover {
+    color: white;
+    background: var(--accent);
+}
+
+body:not(.is-exporting) .builder-block:hover .drag-handle,
+body:not(.is-exporting) .builder-block.is-selected .drag-handle {
+    opacity: 1;
+}
+
+/* --- Expanded Toolbar --- */
+#block-toolbar {
+    position: absolute;
+    z-index: 100;
+    background: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 8px;
+    padding: 8px;
+    display: none;
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.8);
+    width: 280px;
+    /* Fixed width for grid layout */
+    flex-direction: column;
+    gap: 8px;
+}
+
+#block-toolbar.visible {
+    display: flex;
+}
+
+.tb-row {
+    display: flex;
+    gap: 4px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tb-divider {
+    height: 1px;
+    background: #27272a;
+    margin: 4px 0;
+    width: 100%;
+}
+
+.tb-btn {
+    background: #27272a;
+    color: #a1a1aa;
+    border: none;
+    border-radius: 4px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.1s;
+}
+
+.tb-btn:hover {
+    background: #3f3f46;
+    color: white;
+}
+
+.tb-btn.active {
+    background: #3b82f6;
+    color: white;
+}
+
+.tb-btn-danger:hover {
+    background: #ef4444;
+    color: white;
+}
+
+/* Custom Inputs */
+.color-wrapper {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #3f3f46;
+    cursor: pointer;
+}
+
+.color-input {
+    opacity: 0;
+    width: 200%;
+    height: 200%;
+    cursor: pointer;
+    position: absolute;
+    top: -50%;
+    left: -50%;
+}
+
+/* Select Dropdowns */
+.tb-select {
+    background: #27272a;
+    color: #d4d4d8;
+    border: none;
+    border-radius: 4px;
+    height: 28px;
+    font-size: 11px;
+    padding: 0 4px;
+    cursor: pointer;
+    width: 100%;
+    outline: none;
+}
+
+/* --- Text Editing --- */
+[contenteditable="true"] {
+    outline: none;
+}
+
+body:not(.is-exporting) [contenteditable="true"]:hover {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    cursor: text;
+}
+
+[contenteditable="true"]:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+}
+
+/* --- Canvas --- */
+#card-container {
+    width: 900px;
+    max-width: 100%;
+    min-width: 320px;
+    margin: 0 auto;
+    position: relative;
+    box-shadow: 0 0 50px -10px rgba(0, 0, 0, 0.8);
+    border: 1px solid #333;
+}
+
+#product-card {
+    background-color: var(--card-bg);
+    color: var(--card-text);
+    transition: font-family 0.2s;
+}
+
+/* --- Export Clean-up --- */
+.is-exporting .no-export,
+.is-exporting .drag-handle,
+.is-exporting #block-toolbar {
+    display: none !important;
+}
+
+.is-exporting .builder-block {
+    border: none !important;
+    background-color: transparent !important;
+}
+
+/* When exporting, if BG is transparent/gradient, we need the container to capture it or html2canvas handles it */
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+}
+
+.resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 16px;
+    height: 16px;
+    cursor: col-resize;
+    background: linear-gradient(135deg, transparent 50%, var(--accent) 50%);
+    z-index: 60;
+    opacity: 0.5;
+}
+
+.resize-handle:hover {
+    opacity: 1;
+}
+
+.image-resize-handle {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    cursor: nwse-resize;
+    background: var(--accent);
+    border-radius: 2px;
+    z-index: 70;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+body:not(.is-exporting) .builder-block:hover .image-resize-handle,
+body:not(.is-exporting) .builder-block.is-selected .image-resize-handle {
+    opacity: 0.7;
+}
+
+.image-resize-handle:hover {
+    opacity: 1 !important;
+}
+
+.theme-input {
+    -webkit-appearance: none;
+    border: none;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    background: transparent;
+    padding: 0;
+}
+
+.theme-input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.theme-input::-webkit-color-swatch {
+    border: 1px solid #444;
+    border-radius: 3px;
+}
