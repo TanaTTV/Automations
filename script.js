@@ -1,4 +1,4 @@
-﻿tailwind.config = {
+tailwind.config = {
     theme: {
         extend: {
             colors: {
@@ -1956,6 +1956,11 @@ function updateImageSrc(input) {
                 img.src = e.target.result;
                 // Add resize handle to the image container
                 initImageResize(input.parentElement);
+            } else {
+                // Fallback for wrappers without an <img> child (e.g. logo/text containers)
+                input.parentElement.style.backgroundImage = `url(${e.target.result})`;
+                input.parentElement.style.backgroundSize = 'cover';
+                input.parentElement.style.backgroundPosition = 'center';
             }
         };
         reader.readAsDataURL(input.files[0]);
@@ -3201,7 +3206,170 @@ function toggleTemplatesModal() {
     if (!modal.classList.contains('hidden')) {
         // Reset or standard load
         filterTemplates();
+    } else {
+        closeInlineTemplatePreview();
     }
+}
+
+let previewTemplateId = null;
+
+function renderTemplatePreviewCanvas(t, canvas) {
+    if (!t || !canvas) return;
+    canvas.innerHTML = '';
+
+    const previewCard = document.createElement('div');
+    previewCard.className = 'min-h-[700px] relative flex flex-wrap content-start font-inter';
+    previewCard.style.width = '100%';
+    previewCard.style.pointerEvents = 'none';
+    previewCard.style.userSelect = 'none';
+    renderTemplateIntoCard(t, previewCard, false);
+    canvas.appendChild(previewCard);
+}
+
+function buildTemplatePreviewMarkup(t, scale = 0.25) {
+    const safeScale = Math.max(0.15, Math.min(1, scale));
+    const scalePercent = (1 / safeScale) * 100;
+    const accent = t.theme?.accent || '#3b82f6';
+    const bg = t.theme?.bg || '#f8fafc';
+    const text = t.theme?.text || '#0f172a';
+
+    let html = `<div style="width:${scalePercent}%; height:${scalePercent}%; transform:scale(${safeScale}); transform-origin:top left; background:${bg}; color:${text}; font-family:'Inter',sans-serif;" class="flex flex-col p-4 pointer-events-none select-none">`;
+
+    try {
+        t.blocks.forEach(b => {
+            if (!b) return;
+            if (b.type === 'header') {
+                html += `<div class="w-full px-8 py-6 mb-4 flex justify-between items-start border-b border-gray-500/10">
+                    <div class="font-extrabold text-5xl">${b.title || 'Brand'}</div>
+                    <div class="text-xl opacity-50">DailyRx</div>
+                 </div>`;
+            } else if (b.type === 'image' || (b.type && b.type.includes('grid')) || b.type === 'sidebar' || b.type === 'custom') {
+                let sizeClass = b.style === 'hero' ? 'h-64' : 'h-32';
+                if ((b.type && b.type.includes('grid')) || b.type === 'sidebar' || b.type === 'custom') sizeClass = 'h-40';
+                html += `<div class="w-full ${sizeClass} mb-4 rounded bg-[${accent}]/10 border border-[${accent}]/20 flex items-center justify-center">
+                    <div class="w-12 h-12 rounded-full bg-[${accent}]/20"></div>
+                 </div>`;
+            } else if (b.type === 'text') {
+                html += `<div class="mb-4 space-y-2 px-8">
+                    <div class="h-4 w-1/3 bg-current opacity-20 rounded"></div>
+                    <div class="h-2 w-full bg-current opacity-10 rounded"></div>
+                    <div class="h-2 w-2/3 bg-current opacity-10 rounded"></div>
+                 </div>`;
+            } else if (b.type === 'list') {
+                html += `<div class="mb-4 px-8 space-y-2">
+                    <div class="flex gap-2"><div class="w-2 h-2 rounded-full bg-[${accent}]"></div><div class="h-2 w-1/2 bg-current opacity-20 rounded"></div></div>
+                    <div class="flex gap-2"><div class="w-2 h-2 rounded-full bg-[${accent}]"></div><div class="h-2 w-1/3 bg-current opacity-20 rounded"></div></div>
+                 </div>`;
+            } else if (b.type === 'footer') {
+                html += `<div class="mt-auto pt-4 border-t border-gray-500/10 flex justify-between px-8"><div class="h-2 w-20 bg-current opacity-20"></div></div>`;
+            }
+        });
+    } catch (err) {
+        console.warn('Template preview build error', err);
+    }
+
+    html += `</div>`;
+    return html;
+}
+
+function renderTemplateIntoCard(t, card, interactive = true) {
+    if (!t || !card) return;
+
+    card.innerHTML = '';
+    card.classList.remove('font-inter', 'font-oswald', 'font-playfair', 'font-mono');
+
+    const theme = t.theme || {};
+    const bg = theme.bg || '#f8fafc';
+    const text = theme.text || '#0f172a';
+    const accent = theme.accent || '#3b82f6';
+
+    card.style.setProperty('--card-bg', bg);
+    card.style.setProperty('--card-text', text);
+    card.style.setProperty('--accent', accent);
+    card.style.backgroundColor = bg;
+    card.style.color = text;
+
+    if (theme.font) card.classList.add(theme.font);
+    else card.classList.add('font-inter');
+
+    t.blocks.forEach(b => {
+        if (b.type === 'badge' && b.text) {
+            renderBlock(b, card, interactive);
+            const last = card.lastChild;
+            if (last) {
+                const inner = last.querySelector('[contenteditable]');
+                if (inner) inner.innerText = b.text;
+            }
+        } else {
+            renderBlock(b, card, interactive);
+        }
+    });
+}
+
+function openTemplatePreview(id, event) {
+    if (event) event.stopPropagation();
+    const t = TEMPLATES_LIBRARY.find(x => x.id === id);
+    if (!t) return;
+
+    previewTemplateId = id;
+    const metaText = `${(t.cat || 'custom').toUpperCase()} • Live layout preview`;
+
+    const inlinePane = document.getElementById('templates-inline-preview-pane');
+    const inlineCanvas = document.getElementById('templates-inline-preview-canvas');
+    const inlineTitle = document.getElementById('templates-inline-preview-title');
+    const inlineMeta = document.getElementById('templates-inline-preview-meta');
+    const grid = document.getElementById('templates-grid');
+    if (window.innerWidth >= 1280 && inlinePane && inlineCanvas && inlineTitle && inlineMeta) {
+        inlineTitle.textContent = t.name || 'Preview';
+        inlineMeta.textContent = metaText;
+        renderTemplatePreviewCanvas(t, inlineCanvas);
+        inlinePane.classList.remove('hidden');
+        inlinePane.classList.add('flex');
+        if (grid) {
+            grid.classList.remove('xl:grid-cols-4');
+            grid.classList.add('xl:grid-cols-2', '2xl:grid-cols-3');
+        }
+        return;
+    }
+
+    const modal = document.getElementById('template-preview-modal');
+    const canvas = document.getElementById('template-preview-canvas');
+    const title = document.getElementById('template-preview-title');
+    const meta = document.getElementById('template-preview-meta');
+    if (!modal || !canvas || !title || !meta) return;
+
+    title.textContent = t.name || 'Template Preview';
+    meta.textContent = metaText;
+    renderTemplatePreviewCanvas(t, canvas);
+    modal.classList.remove('hidden');
+}
+
+function closeInlineTemplatePreview() {
+    const pane = document.getElementById('templates-inline-preview-pane');
+    const canvas = document.getElementById('templates-inline-preview-canvas');
+    const grid = document.getElementById('templates-grid');
+    if (pane) {
+        pane.classList.add('hidden');
+        pane.classList.remove('flex');
+    }
+    if (canvas) canvas.innerHTML = '';
+    if (grid) {
+        grid.classList.remove('xl:grid-cols-2', '2xl:grid-cols-3');
+        grid.classList.add('xl:grid-cols-4');
+    }
+}
+
+function closeTemplatePreview() {
+    const modal = document.getElementById('template-preview-modal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+}
+
+function usePreviewTemplate() {
+    if (!previewTemplateId) return;
+    closeInlineTemplatePreview();
+    closeTemplatePreview();
+    loadTemplate(previewTemplateId);
 }
 
 function renderTemplates(category, layout, query) {
@@ -3257,75 +3425,31 @@ function renderTemplates(category, layout, query) {
     displayList.forEach(t => {
         if (!t.blocks || !t.theme) return;
         const el = document.createElement('div');
-        el.className = 'group relative aspect-video bg-neutral-900 rounded-lg overflow-hidden border border-white/5 hover:border-emerald-500/50 transition cursor-pointer';
+        el.className = 'group relative aspect-video bg-zinc-900/90 rounded-xl overflow-hidden border border-white/10 hover:border-emerald-500/40 transition-all duration-200 cursor-pointer hover:-translate-y-0.5';
         el.onclick = () => loadTemplate(t.id);
 
-        // --- REALTIME PREVIEW GENERATION ---
-        // scale(0.25) means we render 4x larger canvas then shrink it
-
-        let miniCardHTML = `<div style="width: 400%; height: 400%; transform: scale(0.25); transform-origin: top left; background: ${t.theme.bg}; color: ${t.theme.text}; font-family: 'Inter', sans-serif;" class="flex flex-col p-4 opacity-100 pointer-events-none select-none">`;
-
-        // Loop blocks and generate mini-versions
-        try {
-            t.blocks.forEach(b => {
-                if (!b) return;
-                const accent = t.theme.accent || '#3b82f6';
-                if (b.type === 'header') {
-                    miniCardHTML += `<div class="w-full px-8 py-6 mb-4 flex justify-between items-start border-b border-gray-500/10">
-                        <div class="font-extrabold text-5xl text-[${t.theme.text}]">${b.title || 'Brand'}</div>
-                        <div class="text-xl opacity-50">DailyRx</div>
-                     </div>`;
-                }
-                else if (b.type === 'image' || (b.type && b.type.includes('grid')) || b.type === 'sidebar' || b.type === 'custom') {
-                    // Generic placeholder for complex layouts
-                    let style = b.style === 'hero' ? 'h-64' : 'h-32';
-                    if ((b.type && b.type.includes('grid')) || b.type === 'sidebar' || b.type === 'custom') style = 'h-40';
-
-                    // Use accent color for visual pop
-                    miniCardHTML += `<div class="w-full ${style} mb-4 rounded bg-[${accent}]/10 border border-[${accent}]/20 flex items-center justify-center">
-                        <div class="w-12 h-12 rounded-full bg-[${accent}]/20"></div>
-                      </div>`;
-                }
-                else if (b.type === 'text') {
-                    miniCardHTML += `<div class="mb-4 space-y-2 px-8">
-                        <div class="h-4 w-1/3 bg-current opacity-20 rounded"></div>
-                        <div class="h-2 w-full bg-current opacity-10 rounded"></div>
-                        <div class="h-2 w-2/3 bg-current opacity-10 rounded"></div>
-                     </div>`;
-                }
-                else if (b.type === 'list') {
-                    miniCardHTML += `<div class="mb-4 px-8 space-y-2">
-                        <div class="flex gap-2"><div class="w-2 h-2 rounded-full bg-[${accent}]"></div><div class="h-2 w-1/2 bg-current opacity-20 rounded"></div></div>
-                        <div class="flex gap-2"><div class="w-2 h-2 rounded-full bg-[${accent}]"></div><div class="h-2 w-1/3 bg-current opacity-20 rounded"></div></div>
-                     </div>`;
-                }
-                else if (b.type === 'footer') {
-                    miniCardHTML += `<div class="mt-auto pt-4 border-t border-gray-500/10 flex justify-between px-8"><div class="h-2 w-20 bg-current opacity-20"></div></div>`;
-                }
-            });
-        } catch (err) {
-            console.warn('Preview error block', err);
-        }
-
-        miniCardHTML += `</div>`;
-
-        // --- END PREVIEW ---
+        const miniCardHTML = buildTemplatePreviewMarkup(t, 0.25);
 
         const isBookmarked = BOOKMARKED_TEMPLATES.has(t.id);
         const bookmarkIcon = isBookmarked ? 'fa-solid fa-star text-yellow-400' : 'fa-regular fa-star text-white/50 hover:text-white';
 
         el.innerHTML = `
             ${miniCardHTML}
+             <div class="absolute top-2 left-2 z-20">
+                <button onclick="openTemplatePreview('${t.id}', event)" class="w-8 h-8 rounded-lg bg-black/45 hover:bg-black/65 backdrop-blur flex items-center justify-center transition border border-white/10" title="Preview template">
+                    <i class="fa-solid fa-expand text-xs text-white/80"></i>
+                </button>
+             </div>
              <div class="absolute top-2 right-2 z-20">
-                <button onclick="toggleBookmark('${t.id}', event)" class="w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur flex items-center justify-center transition border border-white/5">
+                <button onclick="toggleBookmark('${t.id}', event)" class="w-8 h-8 rounded-lg bg-black/45 hover:bg-black/65 backdrop-blur flex items-center justify-center transition border border-white/10">
                     <i class="${bookmarkIcon} text-xs"></i>
                 </button>
              </div>
              <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition backdrop-blur-sm z-10">
-                <span class="text-white font-bold bg-emerald-500 px-4 py-2 rounded-full text-xs box-shadow-xl transform hover:scale-105 transition">Use Template</span>
+                <span class="text-white font-bold bg-emerald-500 px-3.5 py-1.5 rounded-full text-[11px] shadow-lg transform hover:scale-105 transition">Use Template</span>
             </div>
-            <div class="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/90 to-transparent pointer-events-none">
-                <div class="text-[10px] text-emerald-400 font-mono font-bold uppercase tracking-wider mb-0.5">${t.cat || 'Custom'}</div>
+            <div class="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/95 to-transparent pointer-events-none">
+                <div class="text-[10px] text-emerald-400/90 font-mono font-bold uppercase tracking-wider mb-0.5">${t.cat || 'Custom'}</div>
                 <div class="text-xs text-white font-bold">${t.name}</div>
             </div>
         `;
@@ -3336,8 +3460,8 @@ function renderTemplates(category, layout, query) {
 function filterTemplateCategory(cat) {
     // Update active button state
     document.querySelectorAll('.template-cat-btn').forEach(btn => {
-        if (btn.dataset.cat === cat) btn.classList.add('active', 'bg-white/10', 'text-white');
-        else btn.classList.remove('active', 'bg-white/10', 'text-white');
+        if (btn.dataset.cat === cat) btn.classList.add('active', 'bg-white/10', 'text-white', 'border-white/20');
+        else btn.classList.remove('active', 'bg-white/10', 'text-white', 'border-white/20');
     });
 
     // Trigger main filter
@@ -3390,19 +3514,7 @@ function loadTemplate(id) {
     }
 
     // Render blocks
-    t.blocks.forEach(b => {
-        if (b.type === 'badge' && b.text) {
-            renderBlock(b); // Add logic to update text after render?
-            // renderBlock is simple, let's just create it then update
-            const last = card.lastChild;
-            if (last) {
-                const inner = last.querySelector('[contenteditable]');
-                if (inner) inner.innerText = b.text;
-            }
-        } else {
-            renderBlock(b);
-        }
-    });
+    renderTemplateIntoCard(t, card, true);
 
     toggleTemplatesModal();
 }
@@ -4378,7 +4490,7 @@ function updateBlock(data) {
             }
         }
     }
-} else if (data.type === 'list') {
+else if (data.type === 'list') {
     // Look for "Observations", "Benefits", "Features", "Capabilities" headers
     const headers = Array.from(card.querySelectorAll('h4, h3, h2, .font-bold'));
     const listHeader = headers.find(h =>
@@ -4542,8 +4654,8 @@ else {
 }
 }
 
-function renderBlock(data) {
-    const card = document.getElementById('product-card');
+function renderBlock(data, targetCard = null, interactive = true) {
+    const card = targetCard || document.getElementById('product-card');
     if (!card) return;
     const div = document.createElement('div');
 
@@ -4660,8 +4772,10 @@ function renderBlock(data) {
     if (html) {
         div.innerHTML = html;
         card.appendChild(div);
-        attachListeners(div);
-        initDrag(div);
+        if (interactive) {
+            attachListeners(div);
+            initDrag(div);
+        }
     }
 }
 
@@ -5104,4 +5218,13 @@ function selectMediaImage(id) {
 function toggleMagicPaste() {
     const modal = document.getElementById('magic-modal');
     modal.classList.toggle('hidden');
+    if (!modal.classList.contains('hidden')) {
+        const magicInput = document.getElementById('magic-input');
+        if (magicInput) magicInput.focus();
+
+        // Restore API key when opening modal
+        const savedKey = localStorage.getItem('dailyrx_openai_key');
+        const keyInput = document.getElementById('llm-key');
+        if (savedKey && keyInput) keyInput.value = savedKey;
+    }
 }

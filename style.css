@@ -292,61 +292,195 @@ body:not(.is-exporting) .builder-block.is-selected .drag-handle {
 
 /* Sidebar Styles */
 #pro-sidebar {
-    background: #121214;
-    border-left: 1px solid var(--glass-border);
+    background: linear-gradient(180deg, #101115 0%, #0b0c10 100%);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
     position: fixed;
     right: 0;
-    top: 64px;
+    top: 56px;
     /* Below top bar */
     bottom: 0;
-    width: 280px;
+    width: 300px;
     z-index: 40;
     display: flex;
     flex-direction: column;
-    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.35);
 }
 
 .sidebar-header {
-    padding: 1rem;
+    padding: 0.875rem 1rem;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.05em;
-    color: #71717a;
-    border-bottom: 1px solid var(--glass-border);
+    color: #9ca3af;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background: rgba(255, 255, 255, 0.02);
 }
 
 .sidebar-section {
-    padding: 1.25rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    margin: 0.65rem;
+    padding: 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.8rem;
+    background: rgba(255, 255, 255, 0.02);
 }
 
 .sidebar-label {
     display: block;
-    font-size: 0.7rem;
+    font-size: 0.62rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 600;
-    color: #52525b;
-    margin-bottom: 0.75rem;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: #71717a;
+    margin-bottom: 0.65rem;
 }
 
 /* Inputs */
 .input-dark {
-    background: #18181b;
-    border: 1px solid #27272a;
-    color: white;
-    border-radius: 0.25rem;
-    padding: 0.25rem 0.5rem;
+    background: #16181d;
+    border: 1px solid #2c3138;
+    color: #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.55rem;
     font-size: 0.75rem;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
 .input-dark:focus {
     outline: none;
     border-color: var(--accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* Sidebar visual refresh */
+#pro-sidebar #sidebar-controls {
+    padding: 0.35rem 0;
+}
+
+#pro-sidebar #sidebar-controls>div:first-child {
+    margin: 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 0.8rem;
+}
+
+#pro-sidebar #sidebar-empty {
+    color: #6b7280;
+}
+
+#pro-sidebar #sidebar-empty .w-16 {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#pro-sidebar .btn-icon {
+    border-radius: 0.55rem;
+}
+
+#pro-sidebar select,
+#pro-sidebar input[type="text"],
+#pro-sidebar input[type="number"] {
+    background: #16181d;
+    border: 1px solid #2c3138;
+    color: #e5e7eb;
+    border-radius: 0.5rem;
+}
+
+#pro-sidebar select:focus,
+#pro-sidebar input[type="text"]:focus,
+#pro-sidebar input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+#pro-sidebar .align-btn {
+    border-radius: 0.45rem;
+}
+
+#pro-sidebar #section-image-studio {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+}
+
+#pro-sidebar #section-image-studio .sidebar-label {
+    color: color-mix(in srgb, var(--accent) 70%, #dbeafe);
+}
+
+#pro-sidebar #section-image-studio #studio-tab-backdrop,
+#pro-sidebar #section-image-studio #studio-tab-image {
+    border-radius: 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    letter-spacing: 0.02em;
+}
+
+#pro-sidebar #section-image-studio #studio-tab-image {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+#pro-sidebar #section-image-studio #backdrop-presets button,
+#pro-sidebar #section-image-studio #backdrop-gradients button,
+#pro-sidebar #section-image-studio #backdrop-solid button,
+#pro-sidebar #section-image-studio #studio-image-controls button,
+#pro-sidebar #section-image-studio #backdrop-custom button,
+#pro-sidebar #section-image-studio #section-image-studio button {
+    border-radius: 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#pro-sidebar #section-image-studio #backdrop-presets button:hover,
+#pro-sidebar #section-image-studio #backdrop-gradients button:hover,
+#pro-sidebar #section-image-studio #backdrop-solid button:hover,
+#pro-sidebar #section-image-studio #studio-image-controls button:hover,
+#pro-sidebar #section-image-studio #backdrop-custom button:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+#pro-sidebar #section-image-studio #backdrop-custom .flex-1,
+#pro-sidebar #section-image-studio #studio-image-controls .mb-4 > div,
+#pro-sidebar #section-image-studio #backdrop-custom .bg-neutral-800 {
+    border-radius: 0.6rem;
+}
+
+#pro-sidebar #section-image-studio #image-status-label {
+    color: #9ca3af;
+}
+
+#pro-sidebar #section-image-studio #btn-remove-image {
+    font-weight: 600;
+}
+
+#pro-sidebar #section-image-studio #texture-opacity-val,
+#pro-sidebar #section-image-studio #image-size-val {
+    color: #9ca3af;
+    font-weight: 600;
+}
+
+#pro-sidebar input[type="range"] {
+    accent-color: var(--accent);
+}
+
+#pro-sidebar input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #0b0c10;
+}
+
+#pro-sidebar input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #0b0c10;
 }
 
 /* Custom Color Picker */
@@ -396,6 +530,13 @@ body:not(.is-exporting) .builder-block.is-selected .drag-handle {
 .nav-link:hover {
     color: white;
     background: rgba(255, 255, 255, 0.05);
+}
+
+/* Keep dropdown menu dark across browsers */
+#pro-sidebar select option,
+nav select option {
+    background-color: #111318;
+    color: #e4e4e7;
 }
 
 /* --- Text Editing --- */
@@ -564,16 +705,31 @@ body:not(.is-exporting) .builder-block.is-selected .image-resize-handle {
 
 .color-picker-wrapper {
     position: relative;
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
     cursor: pointer;
-    transition: transform 0.2s;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .color-picker-wrapper:hover {
-    transform: scale(1.1);
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16), inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.theme-swatch {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
 }
 
 .color-picker-wrapper input[type="color"] {

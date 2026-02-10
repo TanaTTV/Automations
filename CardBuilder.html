@@ -58,19 +58,19 @@
 
     <!-- Top Bar -->
     <!-- Top Nav -->
-    <nav class="sticky top-0 z-50 glass-panel border-b-0 border-b-white/10 backdrop-blur-xl">
-        <div class="max-w-[1600px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+    <nav class="sticky top-0 z-50 border-b border-white/5 bg-[#0b0b0e]/85 backdrop-blur-2xl">
+        <div class="max-w-[1600px] mx-auto px-5 h-14 flex items-center justify-between gap-6">
 
             <!-- Brand -->
-            <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2.5 shrink-0">
                 <div
-                    class="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold shadow-lg shadow-blue-500/20">
+                    class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold shadow-md shadow-blue-500/20">
                     <i class="fa-solid fa-flask text-sm"></i>
                 </div>
                 <div>
-                    <h1 class="font-bold text-white text-base tracking-tight leading-none mb-0.5">DailyRx <span
+                    <h1 class="font-bold text-white text-[15px] tracking-tight leading-none mb-0.5">DailyRx <span
                             class="text-neutral-500 font-normal">Studio</span></h1>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1.5">
                         <span class="text-[10px] text-neutral-500 font-mono">v6.2.0</span>
                         <div class="w-1 h-1 rounded-full bg-emerald-500"></div>
                         <span class="text-[10px] text-emerald-500 font-medium">Online</span>
@@ -82,30 +82,30 @@
             <div class="hidden md:flex items-center gap-2">
 
                 <!-- Main Actions Group -->
-                <div class="flex items-center gap-1 bg-white/5 p-1 rounded-lg border border-white/5">
+                <div class="flex items-center gap-1 bg-white/[0.03] p-1 rounded-xl border border-white/10">
                     <button onclick="toggleGuideModal(true)"
-                        class="flex items-center gap-2 px-3 py-1.5 hover:bg-white/5 rounded-md text-xs font-medium text-neutral-400 hover:text-white transition-all group">
+                        class="flex items-center gap-1.5 px-2.5 py-1.5 hover:bg-white/5 rounded-lg text-[11px] font-medium text-neutral-400 hover:text-white transition-all group">
                         <i
                             class="fa-solid fa-circle-question text-yellow-500/80 group-hover:text-yellow-400 transition-colors"></i>
                         <span>Guide</span>
                     </button>
                     <div class="w-px h-4 bg-white/10 mx-1"></div>
                     <button onclick="toggleMagicPaste()"
-                        class="flex items-center gap-2 px-3 py-1.5 hover:bg-white/5 rounded-md text-xs font-medium text-neutral-400 hover:text-white transition-all group">
+                        class="flex items-center gap-1.5 px-2.5 py-1.5 hover:bg-white/5 rounded-lg text-[11px] font-medium text-neutral-400 hover:text-white transition-all group">
                         <i
                             class="fa-solid fa-wand-magic-sparkles text-blue-500/80 group-hover:text-blue-400 transition-colors"></i>
                         <span>Magic Paste</span>
                     </button>
                     <div class="w-px h-4 bg-white/10 mx-1"></div>
                     <button onclick="toggleTemplatesModal()"
-                        class="flex items-center gap-2 px-3 py-1.5 hover:bg-white/5 rounded-md text-xs font-medium text-neutral-400 hover:text-white transition-all group">
+                        class="flex items-center gap-1.5 px-2.5 py-1.5 hover:bg-white/5 rounded-lg text-[11px] font-medium text-neutral-400 hover:text-white transition-all group">
                         <i
                             class="fa-solid fa-layer-group text-emerald-500/80 group-hover:text-emerald-400 transition-colors"></i>
                         <span>Templates</span>
                     </button>
                     <div class="w-px h-4 bg-white/10 mx-1"></div>
                     <button onclick="toggleMediaModal(true)"
-                        class="flex items-center gap-2 px-3 py-1.5 hover:bg-white/5 rounded-md text-xs font-medium text-neutral-400 hover:text-white transition-all group">
+                        class="flex items-center gap-1.5 px-2.5 py-1.5 hover:bg-white/5 rounded-lg text-[11px] font-medium text-neutral-400 hover:text-white transition-all group">
                         <i
                             class="fa-regular fa-images text-purple-500/80 group-hover:text-purple-400 transition-colors"></i>
                         <span>Media</span>
@@ -113,25 +113,25 @@
                 </div>
 
                 <!-- Theme Group -->
-                <div class="flex items-center gap-3 bg-white/5 p-1.5 pl-3 rounded-lg border border-white/5">
+                <div class="flex items-center gap-2.5 bg-white/[0.03] px-2.5 py-1.5 rounded-xl border border-white/10">
                     <span class="text-[10px] text-neutral-500 uppercase font-bold tracking-wider">Style</span>
 
                     <!-- Color Pickers -->
                     <div class="flex items-center gap-2">
                         <div class="color-picker-wrapper" title="Accent Color">
-                            <div class="w-4 h-4 rounded-full bg-blue-500 ring-1 ring-white/20"></div>
+                            <div class="theme-swatch" style="background-color:#3b82f6;"></div>
                             <input type="color"
                                 oninput="updateTheme('accent', this.value); this.previousElementSibling.style.backgroundColor = this.value"
                                 value="#3b82f6">
                         </div>
                         <div class="color-picker-wrapper" title="Card Background">
-                            <div class="w-4 h-4 rounded-full bg-slate-50 ring-1 ring-white/20"></div>
+                            <div class="theme-swatch" style="background-color:#f8fafc;"></div>
                             <input type="color"
                                 oninput="updateTheme('bg', this.value); this.previousElementSibling.style.backgroundColor = this.value"
                                 value="#f8fafc">
                         </div>
                         <div class="color-picker-wrapper" title="Text Color">
-                            <div class="w-4 h-4 rounded-full bg-slate-900 ring-1 ring-white/20"></div>
+                            <div class="theme-swatch" style="background-color:#0f172a;"></div>
                             <input type="color"
                                 oninput="updateTheme('text', this.value); this.previousElementSibling.style.backgroundColor = this.value"
                                 value="#0f172a">
@@ -141,42 +141,42 @@
                     <div class="w-px h-4 bg-white/10"></div>
 
                     <!-- Font Select -->
-                    <div class="relative group">
+                    <div class="relative group bg-zinc-900/80 border border-white/10 rounded-lg px-2">
                         <select onchange="updateTheme('font', this.value)"
-                            class="appearance-none bg-transparent text-xs text-neutral-300 font-medium pl-6 pr-8 py-1 focus:outline-none cursor-pointer hover:text-white">
+                            class="appearance-none bg-transparent text-[11px] text-neutral-300 font-medium pl-5 pr-6 py-1 focus:outline-none cursor-pointer hover:text-white">
                             <option value="font-inter">Inter Sans</option>
                             <option value="font-oswald">Oswald</option>
                             <option value="font-playfair">Playfair</option>
                             <option value="font-mono">Mono Tech</option>
                         </select>
                         <i
-                            class="fa-solid fa-font absolute left-0 top-1/2 -translate-y-1/2 text-neutral-500 text-[10px]"></i>
+                            class="fa-solid fa-font absolute left-2 top-1/2 -translate-y-1/2 text-neutral-500 text-[10px]"></i>
                         <i
-                            class="fa-solid fa-chevron-down absolute right-0 top-1/2 -translate-y-1/2 text-neutral-600 text-[10px] pointer-events-none"></i>
+                            class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-neutral-600 text-[10px] pointer-events-none"></i>
                     </div>
                 </div>
 
             </div>
 
             <!-- Right: Export -->
-            <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2.5 shrink-0">
 
                 <!-- File Name Input -->
                 <div
-                    class="group flex items-center bg-black/20 hover:bg-black/40 rounded-lg border border-white/5 px-3 py-1.5 transition-colors focus-within:border-blue-500/50 focus-within:bg-black/40">
+                    class="group flex items-center bg-black/25 hover:bg-black/40 rounded-lg border border-white/10 px-2.5 py-1.5 transition-colors focus-within:border-blue-500/50 focus-within:bg-black/40">
                     <i
                         class="fa-regular fa-file-lines text-neutral-500 text-xs mr-2 group-focus-within:text-blue-400 transition-colors"></i>
                     <input type="text" id="filename-input" value="LC-120-Card"
-                        class="bg-transparent text-white text-xs w-32 focus:outline-none font-mono placeholder-zinc-700">
+                        class="bg-transparent text-white text-[11px] w-28 focus:outline-none font-mono placeholder-zinc-700">
                     <span id="save-indicator" class="text-[10px] text-emerald-500 ml-2 opacity-0 transition-opacity">
                         <i class="fa-solid fa-check"></i>
                     </span>
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="flex items-center gap-1">
+                <div class="flex items-center gap-1 bg-white/[0.02] rounded-lg border border-white/10 p-0.5">
                     <button onclick="clearSavedProject()"
-                        class="w-9 h-9 rounded-lg flex items-center justify-center text-neutral-400 hover:text-red-400 hover:bg-red-500/10 transition-all border border-transparent hover:border-red-500/20"
+                        class="w-8 h-8 rounded-md flex items-center justify-center text-neutral-400 hover:text-red-400 hover:bg-red-500/10 transition-all border border-transparent hover:border-red-500/20"
                         title="Clear Canvas">
                         <i class="fa-solid fa-trash-can text-sm"></i>
                     </button>
@@ -184,12 +184,12 @@
                     <div class="w-px h-5 bg-white/10 mx-1"></div>
 
                     <button onclick="downloadProjectConfig()"
-                        class="w-9 h-9 rounded-lg flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/5 transition-all"
+                        class="w-8 h-8 rounded-md flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/5 transition-all"
                         title="Save Project (JSON)">
                         <i class="fa-solid fa-download text-sm"></i>
                     </button>
                     <button onclick="document.getElementById('upload-config').click()"
-                        class="w-9 h-9 rounded-lg flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/5 transition-all"
+                        class="w-8 h-8 rounded-md flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/5 transition-all"
                         title="Load Project (JSON)">
                         <i class="fa-solid fa-upload text-sm"></i>
                     </button>
@@ -197,9 +197,9 @@
                         onchange="uploadProjectConfig(this)">
                 </div>
 
-                <div class="pl-2">
+                <div class="pl-1">
                     <button onclick="savePNG()"
-                        class="h-9 px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold shadow-lg shadow-blue-500/20 flex items-center gap-2 transition-all hover:scale-105 active:scale-95">
+                        class="h-8 px-3.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-[11px] font-bold shadow-md shadow-blue-500/20 flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95">
                         <i class="fa-solid fa-image"></i>
                         <span>Export PNG</span>
                     </button>
@@ -1075,18 +1075,19 @@
 
     <!-- TEMPLATES MODAL -->
     <div id="templates-modal"
-        class="hidden fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm">
+        class="hidden fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
         <div
-            class="bg-neutral-900 border border-neutral-700 rounded-xl shadow-2xl w-full max-w-6xl mx-4 flex flex-col h-[85vh] overflow-hidden">
+            class="bg-gradient-to-b from-zinc-900 to-zinc-950 border border-white/10 rounded-2xl shadow-2xl w-full max-w-6xl mx-4 flex flex-col h-[85vh] overflow-hidden">
             <!-- Header -->
-            <div class="p-4 border-b border-neutral-800 flex justify-between items-center bg-neutral-900 z-10">
+            <div class="px-5 py-4 border-b border-white/10 flex justify-between items-center bg-black/20 z-10">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+                    <div
+                        class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
                         <i class="fa-solid fa-layer-group"></i>
                     </div>
                     <div>
-                        <h3 class="text-white font-bold text-lg leading-none">Template Library</h3>
-                        <p class="text-xs text-neutral-500 mt-1">Select a starting point for your design</p>
+                        <h3 class="text-white font-bold text-lg leading-none tracking-tight">Template Library</h3>
+                        <p class="text-[11px] text-neutral-500 mt-1">Select a starting point for your design</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-3">
@@ -1095,10 +1096,10 @@
                             class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-xs"></i>
                         <input type="text" id="template-search-input" placeholder="Search templates..."
                             onkeyup="filterTemplates()"
-                            class="bg-black border border-neutral-800 rounded-full py-1.5 pl-9 pr-4 text-xs text-white focus:border-emerald-500 focus:outline-none w-48">
+                            class="bg-zinc-900/80 border border-zinc-700 rounded-full py-2 pl-9 pr-4 text-xs text-white focus:border-emerald-500 focus:outline-none w-52">
                     </div>
                     <button onclick="toggleTemplatesModal()"
-                        class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 text-neutral-500 hover:text-white transition">
+                        class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-neutral-500 hover:text-white transition">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
@@ -1107,13 +1108,13 @@
             <!-- Content Layout -->
             <div class="flex flex-1 overflow-hidden">
                 <!-- Sidebar Categories -->
-                <div class="w-48 bg-black/20 border-r border-neutral-800 p-3 flex flex-col gap-1 overflow-y-auto">
+                <div class="w-52 bg-black/20 border-r border-white/10 p-3.5 flex flex-col gap-1 overflow-y-auto">
                     <div class="mb-3 px-1">
                         <label
                             class="block text-[10px] text-neutral-500 font-bold uppercase tracking-wider mb-1.5">Layout
                             Type</label>
                         <select id="template-layout-filter" onchange="filterTemplates()"
-                            class="w-full bg-neutral-900 border border-neutral-700 rounded text-xs text-neutral-300 py-1.5 px-2 focus:border-emerald-500 outline-none">
+                            class="w-full bg-zinc-900/80 border border-zinc-700 rounded-lg text-xs text-neutral-300 py-2 px-2.5 focus:border-emerald-500 outline-none">
                             <option value="all">Any Layout</option>
                             <option value="Header">Header Focus</option>
                             <option value="Sidebar">Sidebars</option>
@@ -1123,47 +1124,105 @@
                             <option value="Data">Data / Specs</option>
                         </select>
                     </div>
-                    <div class="h-px bg-white/5 mb-3 mx-1"></div>
+                    <div class="h-px bg-white/10 mb-3 mx-1"></div>
                     <button onclick="filterTemplateCategory('all')"
-                        class="template-cat-btn active text-left px-3 py-2 rounded text-xs font-bold text-white hover:bg-white/5 transition flex justify-between items-center"
+                        class="template-cat-btn active text-left px-3 py-2.5 rounded-lg text-xs font-bold text-white hover:bg-white/5 transition flex justify-between items-center border border-white/10"
                         data-cat="all">
                         All <span class="bg-white/10 text-[10px] px-1.5 py-0.5 rounded-full text-neutral-400"
                             id="count-all">0</span>
                     </button>
                     <button onclick="filterTemplateCategory('bookmarks')"
-                        class="template-cat-btn text-left px-3 py-2 rounded text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/5 transition flex justify-between items-center"
+                        class="template-cat-btn text-left px-3 py-2.5 rounded-lg text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/5 transition flex justify-between items-center border border-transparent hover:border-white/10"
                         data-cat="bookmarks">
                         <span><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Favorites</span>
                     </button>
-                    <div class="h-px bg-white/5 my-2 mx-1"></div>
+                    <div class="h-px bg-white/10 my-2 mx-1"></div>
                     <button onclick="filterTemplateCategory('catalog')"
-                        class="template-cat-btn text-left px-3 py-2 rounded text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/5 transition"
+                        class="template-cat-btn text-left px-3 py-2.5 rounded-lg text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/5 transition border border-transparent hover:border-white/10"
                         data-cat="catalog">
                         <i class="fa-solid fa-book-open text-blue-500 mr-2 w-4"></i> Catalog
                     </button>
                     <button onclick="filterTemplateCategory('reta')"
-                        class="template-cat-btn text-left px-3 py-2 rounded text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/5 transition"
+                        class="template-cat-btn text-left px-3 py-2.5 rounded-lg text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/5 transition border border-transparent hover:border-white/10"
                         data-cat="reta">
                         <i class="fa-solid fa-flask text-emerald-500 mr-2 w-4"></i> Reta Series
                     </button>
                     <button onclick="filterTemplateCategory('clinical')"
-                        class="template-cat-btn text-left px-3 py-2 rounded text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/5 transition"
+                        class="template-cat-btn text-left px-3 py-2.5 rounded-lg text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/5 transition border border-transparent hover:border-white/10"
                         data-cat="clinical">
                         <i class="fa-solid fa-notes-medical text-red-400 mr-2 w-4"></i> Clinical
                     </button>
                     <button onclick="filterTemplateCategory('promo')"
-                        class="template-cat-btn text-left px-3 py-2 rounded text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/5 transition"
+                        class="template-cat-btn text-left px-3 py-2.5 rounded-lg text-xs font-bold text-neutral-400 hover:text-white hover:bg-white/5 transition border border-transparent hover:border-white/10"
                         data-cat="promo">
                         <i class="fa-solid fa-bullhorn text-purple-400 mr-2 w-4"></i> Promotional
                     </button>
                 </div>
 
-                <!-- Grid -->
-                <div class="flex-1 overflow-y-auto bg-neutral-900/50 p-6 relative">
+                <!-- Grid + Inline Preview -->
+                <div class="flex-1 flex overflow-hidden bg-zinc-900/35">
+                    <div id="templates-grid-pane" class="flex-1 overflow-y-auto p-5 relative">
                     <div id="templates-grid"
-                        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                         <!-- Populated via JS -->
                     </div>
+                </div>
+                    <div id="templates-inline-preview-pane"
+                        class="hidden w-[38%] min-w-[340px] max-w-[480px] border-l border-white/10 bg-black/20 flex-col">
+                        <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between">
+                            <div>
+                                <h4 id="templates-inline-preview-title" class="text-white font-bold text-sm tracking-tight">
+                                    Preview
+                                </h4>
+                                <p id="templates-inline-preview-meta" class="text-[10px] text-neutral-500">Select a template</p>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="usePreviewTemplate()"
+                                    class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-[10px] font-bold transition">
+                                    Use
+                                </button>
+                                <button onclick="closeInlineTemplatePreview()"
+                                    class="w-7 h-7 rounded-md bg-white/5 border border-white/10 hover:bg-white/10 text-neutral-400 hover:text-white transition flex items-center justify-center">
+                                    <i class="fa-solid fa-xmark text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex-1 p-3 overflow-auto">
+                            <div class="w-full min-h-full rounded-lg border border-white/10 bg-neutral-950 overflow-auto">
+                                <div id="templates-inline-preview-canvas" class="w-full min-h-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEMPLATE PREVIEW MODAL -->
+    <div id="template-preview-modal"
+        class="hidden fixed inset-0 z-[220] flex items-center justify-center bg-black/85 backdrop-blur-md p-5">
+        <div
+            class="w-full max-w-5xl h-[82vh] bg-gradient-to-b from-zinc-900 to-zinc-950 border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-white/10 bg-black/20 flex items-center justify-between">
+                <div>
+                    <h3 id="template-preview-title" class="text-white font-bold text-lg tracking-tight">Template Preview</h3>
+                    <p id="template-preview-meta" class="text-[11px] text-neutral-500 mt-0.5">Preview before applying</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="usePreviewTemplate()"
+                        class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition flex items-center gap-2">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Use Template</span>
+                    </button>
+                    <button onclick="closeTemplatePreview()"
+                        class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-neutral-400 hover:text-white transition flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 p-5 bg-zinc-900/40 overflow-auto">
+                <div class="w-full h-full rounded-xl border border-white/10 bg-neutral-950 overflow-auto">
+                    <div id="template-preview-canvas" class="w-full min-h-full"></div>
                 </div>
             </div>
         </div>
@@ -1175,41 +1234,41 @@
         <div class="relative w-full max-w-3xl mx-4 group">
             <!-- Gradient Glow -->
             <div
-                class="absolute -inset-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-2xl blur-lg opacity-30 group-hover:opacity-50 transition duration-700 animate-pulse">
+                class="absolute -inset-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-2xl blur-lg opacity-20 group-hover:opacity-35 transition duration-700">
             </div>
 
             <div
-                class="relative bg-zinc-950 border border-white/10 rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+                class="relative bg-gradient-to-b from-zinc-900 to-zinc-950 border border-white/10 rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
 
                 <!-- Header -->
                 <div
-                    class="px-8 py-6 border-b border-white/5 flex justify-between items-center bg-gradient-to-r from-zinc-900 to-zinc-950">
-                    <div class="flex items-center gap-4">
+                    class="px-6 py-5 border-b border-white/10 flex justify-between items-center bg-black/20">
+                    <div class="flex items-center gap-3">
                         <div
-                            class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/25">
-                            <i class="fa-solid fa-wand-magic-sparkles text-white text-lg"></i>
+                            class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-md shadow-blue-500/25">
+                            <i class="fa-solid fa-wand-magic-sparkles text-white text-base"></i>
                         </div>
                         <div>
-                            <h3 class="text-white font-bold text-xl tracking-tight">Magic Paste</h3>
-                            <p class="text-xs text-zinc-500 mt-0.5">AI-Powered Content Structuring</p>
+                            <h3 class="text-white font-bold text-lg tracking-tight">Magic Paste</h3>
+                            <p class="text-[11px] text-zinc-500 mt-0.5">AI-Powered Content Structuring</p>
                         </div>
                     </div>
                     <button onclick="toggleMagicPaste()"
-                        class="w-9 h-9 rounded-lg bg-white/5 hover:bg-red-500/20 flex items-center justify-center text-zinc-500 hover:text-red-400 transition border border-white/5 hover:border-red-500/30">
+                        class="w-8 h-8 rounded-lg bg-white/5 hover:bg-red-500/20 flex items-center justify-center text-zinc-500 hover:text-red-400 transition border border-white/10 hover:border-red-500/30">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
 
                 <!-- Settings Section -->
-                <div class="px-8 py-5 border-b border-white/5 bg-zinc-900/50">
-                    <div class="grid grid-cols-3 gap-4">
+                <div class="px-6 py-4 border-b border-white/10 bg-white/[0.02]">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                         <!-- Provider -->
                         <div>
                             <label class="block text-[10px] text-zinc-500 uppercase font-bold tracking-widest mb-2">
                                 <i class="fa-solid fa-microchip mr-1 opacity-50"></i> Provider
                             </label>
                             <select id="llm-provider"
-                                class="w-full bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs rounded-lg px-3 py-2.5 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 transition"
+                                class="w-full bg-zinc-800/80 border border-zinc-700 text-zinc-300 text-xs rounded-lg px-3 py-2.5 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 transition"
                                 onchange="updateModelPlaceholder()">
                                 <option value="openai">OpenAI</option>
                                 <option value="anthropic" disabled>Anthropic (Soon)</option>
@@ -1221,7 +1280,7 @@
                                 <i class="fa-solid fa-brain mr-1 opacity-50"></i> Model
                             </label>
                             <input type="text" id="llm-model" value="gpt-4o"
-                                class="w-full bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs rounded-lg px-3 py-2.5 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 transition"
+                                class="w-full bg-zinc-800/80 border border-zinc-700 text-zinc-300 text-xs rounded-lg px-3 py-2.5 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 transition"
                                 placeholder="gpt-4o">
                         </div>
                         <!-- Image Shape -->
@@ -1231,7 +1290,7 @@
                             </label>
                             <div class="relative">
                                 <select id="magic-img-shape"
-                                    class="w-full bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs rounded-lg px-3 py-2.5 appearance-none focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 transition">
+                                    class="w-full bg-zinc-800/80 border border-zinc-700 text-zinc-300 text-xs rounded-lg px-3 py-2.5 appearance-none focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 transition">
                                     <option value="square">Square</option>
                                     <option value="portrait">Portrait (3:4)</option>
                                     <option value="landscape">Landscape (4:3)</option>
@@ -1243,25 +1302,25 @@
                         </div>
                     </div>
                     <!-- API Key Row -->
-                    <div class="mt-4">
+                    <div class="mt-3">
                         <label class="block text-[10px] text-zinc-500 uppercase font-bold tracking-widest mb-2">
                             <i class="fa-solid fa-key mr-1 opacity-50"></i> API Key
                             <span class="normal-case opacity-50 font-normal ml-1">(Stored in Browser)</span>
                         </label>
                         <input type="password" id="llm-key" value=""
-                            class="w-full bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 font-mono transition"
+                            class="w-full bg-zinc-800/80 border border-zinc-700 text-zinc-300 text-xs rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 font-mono transition"
                             placeholder="sk-...">
                     </div>
                 </div>
 
                 <!-- Content Input Area -->
-                <div class="px-8 py-6 flex-1 overflow-auto bg-zinc-950">
+                <div class="px-6 py-5 flex-1 overflow-auto bg-zinc-950">
                     <label class="block text-[10px] text-zinc-500 uppercase font-bold tracking-widest mb-3">
                         <i class="fa-solid fa-paste mr-1 opacity-50"></i> Raw Content Input
                     </label>
                     <div class="relative">
                         <textarea id="magic-input"
-                            class="w-full h-56 bg-zinc-900 border border-zinc-800 rounded-xl p-5 text-sm text-zinc-300 font-mono leading-relaxed focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20 transition placeholder-zinc-700 resize-none"
+                            class="w-full h-56 bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 text-sm text-zinc-300 font-mono leading-relaxed focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20 transition placeholder-zinc-700 resize-none"
                             placeholder="Paste your unformatted product text.
 For Single Card: Just paste the text.
 
@@ -1281,12 +1340,12 @@ Description..."></textarea>
 
                 <!-- Footer with Options -->
                 <div
-                    class="px-8 py-5 border-t border-white/5 bg-zinc-900 flex flex-wrap justify-between items-center gap-4">
+                    class="px-6 py-4 border-t border-white/10 bg-black/20 flex flex-wrap justify-between items-center gap-3">
                     <!-- Processing Options -->
                     <div class="flex items-center gap-4 flex-wrap">
                         <!-- Clear Layout -->
                         <label
-                            class="flex items-center gap-2 cursor-pointer group/opt px-3 py-2 rounded-lg hover:bg-white/5 transition">
+                            class="flex items-center gap-2 cursor-pointer group/opt px-3 py-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10 transition">
                             <div class="relative">
                                 <input type="checkbox" id="clear-card" class="peer sr-only">
                                 <div
@@ -1303,7 +1362,7 @@ Description..."></textarea>
                         <!-- Auto Page Number -->
                         <div class="flex items-center gap-2">
                             <label
-                                class="flex items-center gap-2 cursor-pointer group/opt px-3 py-2 rounded-lg hover:bg-white/5 transition">
+                                class="flex items-center gap-2 cursor-pointer group/opt px-3 py-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10 transition">
                                 <div class="relative">
                                     <input type="checkbox" id="auto-page-num" class="peer sr-only"
                                         onchange="togglePageStartInput()">
@@ -1330,7 +1389,7 @@ Description..."></textarea>
 
                         <!-- Batch Mode -->
                         <label
-                            class="flex items-center gap-2 cursor-pointer group/opt px-3 py-2 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 transition">
+                            class="flex items-center gap-2 cursor-pointer group/opt px-3 py-2 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/25 transition">
                             <div class="relative">
                                 <input type="checkbox" id="batch-mode-toggle" class="peer sr-only">
                                 <div
@@ -1346,13 +1405,13 @@ Description..."></textarea>
                     </div>
 
                     <!-- Action Buttons -->
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2">
                         <button onclick="toggleMagicPaste()"
-                            class="px-5 py-2.5 rounded-lg text-zinc-500 hover:text-white text-xs font-medium hover:bg-white/5 transition">
+                            class="px-4 py-2 rounded-lg text-zinc-500 hover:text-white text-xs font-medium hover:bg-white/5 transition">
                             Cancel
                         </button>
                         <button onclick="processMagicPaste()" id="btn-process"
-                            class="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white rounded-lg text-xs font-bold uppercase tracking-wider shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 active:scale-95 transition flex items-center gap-2">
+                            class="px-5 py-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white rounded-lg text-xs font-bold uppercase tracking-wider shadow-md shadow-blue-500/25 hover:shadow-blue-500/40 active:scale-95 transition flex items-center gap-2">
                             <i class="fa-solid fa-sparkles"></i>
                             <span>Process</span>
                         </button>
@@ -1452,47 +1511,47 @@ Description..."></textarea>
 
     <!-- GUIDE MODAL -->
     <div id="guide-modal"
-        class="hidden fixed inset-0 z-[300] flex items-center justify-center bg-black/90 backdrop-blur-sm p-8">
+        class="hidden fixed inset-0 z-[300] flex items-center justify-center bg-black/80 backdrop-blur-md p-5">
         <div
-            class="bg-neutral-900 border border-neutral-700 rounded-xl shadow-2xl w-full max-w-5xl h-full max-h-[85vh] flex flex-col overflow-hidden">
+            class="bg-gradient-to-b from-zinc-900 to-zinc-950 border border-white/10 rounded-2xl shadow-2xl w-full max-w-5xl h-full max-h-[86vh] flex flex-col overflow-hidden">
 
             <!-- Header -->
-            <div class="p-6 border-b border-white/10 flex justify-between items-center bg-zinc-900/50">
+            <div class="px-6 py-5 border-b border-white/10 flex justify-between items-center bg-black/20">
                 <div class="flex items-center gap-3">
                     <div
-                        class="w-10 h-10 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-400 text-xl">
+                        class="w-9 h-9 rounded-lg bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-yellow-400 text-base">
                         <i class="fa-solid fa-book-open-reader"></i>
                     </div>
                     <div>
-                        <h2 class="text-white font-bold text-xl tracking-tight">DailyRx Studio Guide</h2>
-                        <p class="text-xs text-neutral-400">Master every feature in the design studio</p>
+                        <h2 class="text-white font-bold text-lg tracking-tight">DailyRx Studio Guide</h2>
+                        <p class="text-[11px] text-neutral-400">Master every feature in the design studio</p>
                     </div>
                 </div>
                 <button onclick="toggleGuideModal(false)"
-                    class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-neutral-400 hover:text-white transition">
+                    class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 flex items-center justify-center text-neutral-400 hover:text-white transition">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <!-- Content -->
-            <div class="flex-1 overflow-y-auto custom-scrollbar p-8">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="flex-1 overflow-y-auto custom-scrollbar p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
 
                     <!-- 1. Magic Paste -->
                     <div
-                        class="bg-white/5 rounded-xl border border-white/5 overflow-hidden group hover:border-blue-500/30 transition">
+                        class="bg-white/[0.03] rounded-xl border border-white/10 overflow-hidden group hover:border-blue-500/40 hover:-translate-y-0.5 transition-all duration-200">
                         <div
-                            class="h-32 bg-gradient-to-br from-blue-900/50 to-zinc-900 flex items-center justify-center">
+                            class="h-28 bg-gradient-to-br from-blue-900/40 to-zinc-900 flex items-center justify-center border-b border-white/5">
                             <i
                                 class="fa-solid fa-wand-magic-sparkles text-4xl text-blue-400/80 group-hover:scale-110 transition duration-500"></i>
                         </div>
-                        <div class="p-5">
+                        <div class="p-4">
                             <h3 class="text-white font-bold text-sm mb-2 flex items-center gap-2">
                                 <span
                                     class="w-5 h-5 rounded bg-blue-500 flex items-center justify-center text-[10px] text-white">1</span>
                                 Magic Paste
                             </h3>
-                            <p class="text-neutral-400 text-xs leading-relaxed mb-4">
+                            <p class="text-neutral-400 text-[11px] leading-relaxed mb-1">
                                 The fastest way to build a card. Click <strong>Magic Paste</strong> in the top nav,
                                 paste raw product text (details, benefits, warnings) into the box, and click
                                 <strong>Process</strong>. The AI will automatically parse the text and build a
@@ -1504,19 +1563,19 @@ Description..."></textarea>
 
                     <!-- 2. Block System -->
                     <div
-                        class="bg-white/5 rounded-xl border border-white/5 overflow-hidden group hover:border-emerald-500/30 transition">
+                        class="bg-white/[0.03] rounded-xl border border-white/10 overflow-hidden group hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all duration-200">
                         <div
-                            class="h-32 bg-gradient-to-br from-emerald-900/50 to-zinc-900 flex items-center justify-center">
+                            class="h-28 bg-gradient-to-br from-emerald-900/40 to-zinc-900 flex items-center justify-center border-b border-white/5">
                             <i
                                 class="fa-solid fa-cubes text-4xl text-emerald-400/80 group-hover:scale-110 transition duration-500"></i>
                         </div>
-                        <div class="p-5">
+                        <div class="p-4">
                             <h3 class="text-white font-bold text-sm mb-2 flex items-center gap-2">
                                 <span
                                     class="w-5 h-5 rounded bg-emerald-500 flex items-center justify-center text-[10px] text-white">2</span>
                                 Drag & Drop Blocks
                             </h3>
-                            <p class="text-neutral-400 text-xs leading-relaxed mb-4">
+                            <p class="text-neutral-400 text-[11px] leading-relaxed mb-1">
                                 The card is made of <strong>Blocks</strong>.
                                 <br><br>
                                 • <i class="fa-solid fa-plus-circle text-neutral-500"></i> <strong>Add:</strong> Use
@@ -1532,19 +1591,19 @@ Description..."></textarea>
 
                     <!-- 3. Sidebar Properties -->
                     <div
-                        class="bg-white/5 rounded-xl border border-white/5 overflow-hidden group hover:border-purple-500/30 transition">
+                        class="bg-white/[0.03] rounded-xl border border-white/10 overflow-hidden group hover:border-purple-500/40 hover:-translate-y-0.5 transition-all duration-200">
                         <div
-                            class="h-32 bg-gradient-to-br from-purple-900/50 to-zinc-900 flex items-center justify-center">
+                            class="h-28 bg-gradient-to-br from-purple-900/40 to-zinc-900 flex items-center justify-center border-b border-white/5">
                             <i
                                 class="fa-solid fa-sliders text-4xl text-purple-400/80 group-hover:scale-110 transition duration-500"></i>
                         </div>
-                        <div class="p-5">
+                        <div class="p-4">
                             <h3 class="text-white font-bold text-sm mb-2 flex items-center gap-2">
                                 <span
                                     class="w-5 h-5 rounded bg-purple-500 flex items-center justify-center text-[10px] text-white">3</span>
                                 Customization Sidebar
                             </h3>
-                            <p class="text-neutral-400 text-xs leading-relaxed mb-4">
+                            <p class="text-neutral-400 text-[11px] leading-relaxed mb-1">
                                 Click ANY element on the canvas to edit it in the right sidebar.
                                 <br><br>
                                 • <strong>Typography:</strong> Change fonts, sizes, weights, and colors.
@@ -1558,19 +1617,19 @@ Description..."></textarea>
 
                     <!-- 4. Globals & Themes -->
                     <div
-                        class="bg-white/5 rounded-xl border border-white/5 overflow-hidden group hover:border-orange-500/30 transition">
+                        class="bg-white/[0.03] rounded-xl border border-white/10 overflow-hidden group hover:border-orange-500/40 hover:-translate-y-0.5 transition-all duration-200">
                         <div
-                            class="h-32 bg-gradient-to-br from-orange-900/50 to-zinc-900 flex items-center justify-center">
+                            class="h-28 bg-gradient-to-br from-orange-900/40 to-zinc-900 flex items-center justify-center border-b border-white/5">
                             <i
                                 class="fa-solid fa-palette text-4xl text-orange-400/80 group-hover:scale-110 transition duration-500"></i>
                         </div>
-                        <div class="p-5">
+                        <div class="p-4">
                             <h3 class="text-white font-bold text-sm mb-2 flex items-center gap-2">
                                 <span
                                     class="w-5 h-5 rounded bg-orange-500 flex items-center justify-center text-[10px] text-white">4</span>
                                 Theme & Globals
                             </h3>
-                            <p class="text-neutral-400 text-xs leading-relaxed mb-4">
+                            <p class="text-neutral-400 text-[11px] leading-relaxed mb-1">
                                 Control the overall look from the Top Nav.
                                 <br><br>
                                 • <strong>Theme Circles:</strong> Quickly toggle the Accent Color, Card Background,
@@ -1585,19 +1644,19 @@ Description..."></textarea>
 
                     <!-- 5. Images & Media -->
                     <div
-                        class="bg-white/5 rounded-xl border border-white/5 overflow-hidden group hover:border-pink-500/30 transition">
+                        class="bg-white/[0.03] rounded-xl border border-white/10 overflow-hidden group hover:border-pink-500/40 hover:-translate-y-0.5 transition-all duration-200">
                         <div
-                            class="h-32 bg-gradient-to-br from-pink-900/50 to-zinc-900 flex items-center justify-center">
+                            class="h-28 bg-gradient-to-br from-pink-900/40 to-zinc-900 flex items-center justify-center border-b border-white/5">
                             <i
                                 class="fa-regular fa-image text-4xl text-pink-400/80 group-hover:scale-110 transition duration-500"></i>
                         </div>
-                        <div class="p-5">
+                        <div class="p-4">
                             <h3 class="text-white font-bold text-sm mb-2 flex items-center gap-2">
                                 <span
                                     class="w-5 h-5 rounded bg-pink-500 flex items-center justify-center text-[10px] text-white">5</span>
                                 Images & Media
                             </h3>
-                            <p class="text-neutral-400 text-xs leading-relaxed mb-4">
+                            <p class="text-neutral-400 text-[11px] leading-relaxed mb-1">
                                 • <strong>Upload:</strong> Click any placeholder image to upload your own.
                                 <br>• <strong>Resize:</strong> Drag the small handle in the bottom-right of an image
                                 to
@@ -1610,19 +1669,19 @@ Description..."></textarea>
 
                     <!-- 6. Export -->
                     <div
-                        class="bg-white/5 rounded-xl border border-white/5 overflow-hidden group hover:border-cyan-500/30 transition">
+                        class="bg-white/[0.03] rounded-xl border border-white/10 overflow-hidden group hover:border-cyan-500/40 hover:-translate-y-0.5 transition-all duration-200">
                         <div
-                            class="h-32 bg-gradient-to-br from-cyan-900/50 to-zinc-900 flex items-center justify-center">
+                            class="h-28 bg-gradient-to-br from-cyan-900/40 to-zinc-900 flex items-center justify-center border-b border-white/5">
                             <i
                                 class="fa-solid fa-download text-4xl text-cyan-400/80 group-hover:scale-110 transition duration-500"></i>
                         </div>
-                        <div class="p-5">
+                        <div class="p-4">
                             <h3 class="text-white font-bold text-sm mb-2 flex items-center gap-2">
                                 <span
                                     class="w-5 h-5 rounded bg-cyan-500 flex items-center justify-center text-[10px] text-white">6</span>
                                 Save & Export
                             </h3>
-                            <p class="text-neutral-400 text-xs leading-relaxed mb-4">
+                            <p class="text-neutral-400 text-[11px] leading-relaxed mb-1">
                                 • <strong>Export PNG:</strong> Generates a high-res (4x) PNG. It captures
                                 transparent
                                 rounded corners perfectly!
@@ -1638,33 +1697,33 @@ Description..."></textarea>
                 </div>
 
                 <!-- Shortcuts Footer -->
-                <div class="mt-8 p-6 bg-white/5 rounded-lg border border-white/10">
+                <div class="mt-6 p-5 bg-white/[0.03] rounded-xl border border-white/10">
                     <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-4">Keyboard Shortcuts</h4>
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                         <div class="flex items-center gap-3 text-xs text-neutral-400">
                             <kbd
-                                class="px-2 py-1 rounded bg-neutral-800 border border-neutral-700 font-mono text-white">Del</kbd>
+                                class="px-2 py-1 rounded-md bg-neutral-800/80 border border-neutral-700/80 font-mono text-white">Del</kbd>
                             <span>Delete Selection</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs text-neutral-400">
                             <kbd
-                                class="px-2 py-1 rounded bg-neutral-800 border border-neutral-700 font-mono text-white">Esc</kbd>
+                                class="px-2 py-1 rounded-md bg-neutral-800/80 border border-neutral-700/80 font-mono text-white">Esc</kbd>
                             <span>Deselect All</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs text-neutral-400">
                             <kbd
-                                class="px-2 py-1 rounded bg-neutral-800 border border-neutral-700 font-mono text-white">Ctrl</kbd>
+                                class="px-2 py-1 rounded-md bg-neutral-800/80 border border-neutral-700/80 font-mono text-white">Ctrl</kbd>
                             <span>+</span>
                             <kbd
-                                class="px-2 py-1 rounded bg-neutral-800 border border-neutral-700 font-mono text-white">Z</kbd>
+                                class="px-2 py-1 rounded-md bg-neutral-800/80 border border-neutral-700/80 font-mono text-white">Z</kbd>
                             <span>Undo</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs text-neutral-400">
                             <kbd
-                                class="px-2 py-1 rounded bg-neutral-800 border border-neutral-700 font-mono text-white">Ctrl</kbd>
+                                class="px-2 py-1 rounded-md bg-neutral-800/80 border border-neutral-700/80 font-mono text-white">Ctrl</kbd>
                             <span>+</span>
                             <kbd
-                                class="px-2 py-1 rounded bg-neutral-800 border border-neutral-700 font-mono text-white">Y</kbd>
+                                class="px-2 py-1 rounded-md bg-neutral-800/80 border border-neutral-700/80 font-mono text-white">Y</kbd>
                             <span>Redo</span>
                         </div>
                     </div>
